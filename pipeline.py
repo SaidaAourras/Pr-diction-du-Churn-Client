@@ -51,14 +51,13 @@ def encoder_data(file_Name):
     return data
 
 
+data = encoder_data('data-2.csv')
 # split/train
 
 def split_data(data):
     X = data.drop(columns="Churn")
     y = data["Churn"]
     return X,y
-
-
 
 
 def train_test_data(data):
@@ -77,17 +76,12 @@ def scale_data(data):
     return X_train, X_test, y_train, y_test
 
 
-def train_test_model(data):
+def train_test_model(data,model):
     X_train, X_test, y_train, y_test = scale_data(data)
-    model = LogisticRegression(class_weight="balanced", random_state=42, max_iter=1000)
-    # model = SVC(class_weight="balanced", random_state=42)
     model.fit(X_train, y_train)
     predict_y = model.predict(X_test)
     y_proba = model.predict_proba(X_test)[:, 1]
     return predict_y , y_proba
-
-
-# data = encoder_data('data-2.csv')
 
 
     
@@ -100,9 +94,9 @@ def plot_curve(x,y,x_label , y_label , curve_title):
     plt.show()
 
 
-def compar_metrics_score(data):
+def result_score(data):
     X_train, X_test, y_train, y_test = train_test_data(data)
-    predict_y , y_proba = train_test_model(data)
+    predict_y , y_proba = train_test_model(data,LogisticRegression(class_weight="balanced", random_state=42, max_iter=1000))
     
     scores = {
         "accuracy": [accuracy_score(y_test, predict_y)],
@@ -122,8 +116,8 @@ def compar_metrics_score(data):
     plot_curve(recall,precision,"recall","precision","PR Courbe ")
     return scores
     
-    
-# compar_metrics_score(data)
+
+print(result_score(data))
 
 # model = SVC(random_state = 42)
 # model = RandomForestClassifier(class_weight='balanced')
