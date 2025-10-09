@@ -98,16 +98,18 @@ def result_score(data):
     X_train, X_test, y_train, y_test = train_test_data(data)
     predict_y , y_proba = train_test_model(data,LogisticRegression(class_weight="balanced", random_state=42, max_iter=1000))
     
-    scores = {
+    scores = pd.DataFrame({
         "accuracy": [accuracy_score(y_test, predict_y)],
         "precision_score": [precision_score(y_test, predict_y)],
         "recall_score": [recall_score(y_test, predict_y)],
         "f1_score": [f1_score(y_test, predict_y)],
         "roc_auc_score": [roc_auc_score(y_test, predict_y)],
-    }
+    })
+    
     # ROC_CURVE
     roc_auc_score_ = roc_auc_score(y_test, y_proba)
     print(roc_auc_score_)
+    
     fpr, tpr, a = roc_curve(y_test, y_proba)
     plot_curve(fpr,tpr,'FPR','TPR','Courbe ROC')
     
@@ -117,7 +119,7 @@ def result_score(data):
     return scores
     
 
-print(result_score(data))
+# print(result_score(data))
 
 # model = SVC(random_state = 42)
 # model = RandomForestClassifier(class_weight='balanced')
