@@ -63,11 +63,8 @@ def scale_data(data):
     X_train_copy = X_train.copy()
     X_test_copy = X_test.copy()
     cols = ['tenure','MonthlyCharges', 'TotalCharges']
-    
     X_train_copy[cols] = scaler.fit_transform(X_train_copy[cols])
-    print(X_train_copy)
     X_test_copy[cols] = scaler.transform(X_test_copy[cols])
-    
     return X_train_copy, X_test_copy, y_train, y_test
 
 
