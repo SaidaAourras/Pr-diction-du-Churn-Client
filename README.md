@@ -6,9 +6,6 @@
 
 **Description :**  
 Ce projet vise à **prédire le churn client (désabonnement)** au sein d’une **entreprise de télécommunications**.  
-L’objectif est d’utiliser les **données historiques clients** (informations contractuelles, services souscrits, données démographiques, historique de facturation, etc.) pour **identifier les clients à risque de départ**.  
-
-Une telle prédiction permettra à l’entreprise de **mettre en place des actions de fidélisation ciblées**, **réduire le taux de résiliation** et **améliorer la satisfaction client**.  
 
 ---
 
@@ -126,4 +123,5 @@ Le modèle **Logistic Regression** a été retenu pour la mise en production, ca
 5. Les **coefficients du modèle** permettent de comprendre l’impact de chaque variable sur le churn.  
 
 ---
+
 
