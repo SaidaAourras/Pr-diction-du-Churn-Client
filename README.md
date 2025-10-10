@@ -31,6 +31,44 @@ Une telle prédiction permettra à l’entreprise de **mettre en place des actio
 ├── 🧪 test_pipeline.py
 └── 📄 rapport.html
 ```
+
+## ⚙️ Installation & Utilisation
+
+### 📦 Installation
+```bash
+# Cloner le projet
+git clone https://github.com/tonrepo/telecom-churn-prediction.git
+cd telecom-churn-prediction
+
+# Créer un environnement virtuel
+python -m venv venv
+source venv/bin/activate  # (sous Windows : venv\Scripts\activate)
+
+# Installer les dépendances
+pip install -r requirements.txt
+```
+### ▶️ Exécution du pipeline
+
+    python pipeline.py
+
+---
+
+## 📅 Gestion du projet avec Jira – Méthode Kanban
+
+Le projet est géré via **Jira Software** en mode **Kanban**, permettant un suivi visuel et continu des tâches sans sprints prédéfinis.  
+Chaque tâche est représentée sur le **tableau Kanban** avec les colonnes : **To Do → In Progress → Done**.
+
+### 🧱 Tableau Kanban des tâches
+
+| ID | Tâche principale | 
+|----|------------------|
+| **DS-01** | Analyse exploratoire des données (EDA) |
+| **DS-02** | Préparation & nettoyage des données |
+| **DS-03** | Développement du pipeline ML |
+| **DS-04** | Entraînement et comparaison des modèles |
+| **DS-05** | Implémentation des tests unitaires |
+| **DS-06** | Rapport technique & présentation |
+
 ---
 
 ## ⚙️ Méthodologie  
@@ -88,3 +126,4 @@ Le modèle **Logistic Regression** a été retenu pour la mise en production, ca
 5. Les **coefficients du modèle** permettent de comprendre l’impact de chaque variable sur le churn.  
 
 ---
+
