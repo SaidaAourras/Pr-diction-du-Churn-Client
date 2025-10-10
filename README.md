@@ -34,7 +34,7 @@ Ce projet vise à **prédire le churn client (désabonnement)** au sein d’une 
 ### 📦 Installation
 ```bash
 # Cloner le projet
-git clone https://github.com/tonrepo/telecom-churn-prediction.git
+git clone https://github.com/SaidaAourras/Pr-diction-du-Churn-Client.git
 cd telecom-churn-prediction
 
 # Créer un environnement virtuel
@@ -123,5 +123,6 @@ Le modèle **Logistic Regression** a été retenu pour la mise en production, ca
 5. Les **coefficients du modèle** permettent de comprendre l’impact de chaque variable sur le churn.  
 
 ---
+
 
 
