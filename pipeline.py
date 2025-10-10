@@ -60,9 +60,11 @@ def train_test_data(data):
 def scale_data(data):
     X_train, X_test, y_train, y_test = train_test_data(data)
     scaler = MinMaxScaler()
-    X_train = scaler.fit_transform(X_train)
-    X_test = scaler.transform(X_test)
-    return X_train, X_test, y_train, y_test
+    X_train_copy = X_train.copy()
+    X_test_copy = X_test.copy()
+    X_train_copy = scaler.fit_transform(X_train_copy)
+    X_test_copy = scaler.transform(X_test_copy)
+    return X_train_copy, X_test_copy, y_train, y_test
 
 
 def train_test_model(data, model):
@@ -86,9 +88,9 @@ def result_score(data):
     X_train, X_test, y_train, y_test = train_test_data(data)
     predict_y, y_proba = train_test_model(
         data,
-        # LogisticRegression(class_weight="balanced", random_state=42, max_iter=1000),
+        LogisticRegression(class_weight="balanced", random_state=42, max_iter=1000),
         # SVC(class_weight="balanced", random_state=42, max_iter=10000),
-        RandomForestClassifier(class_weight="balanced", random_state=42),
+        # RandomForestClassifier(class_weight="balanced", random_state=42),
     )
 
     scores = pd.DataFrame(
@@ -97,7 +99,7 @@ def result_score(data):
             "precision_score": [precision_score(y_test, predict_y)],
             "recall_score": [recall_score(y_test, predict_y)],
             "f1_score": [f1_score(y_test, predict_y)],
-            "roc_auc_score": [roc_auc_score(y_test, predict_y)],
+            "roc_auc_score": [roc_auc_score(y_test, y_proba)],
         }
     )
 
