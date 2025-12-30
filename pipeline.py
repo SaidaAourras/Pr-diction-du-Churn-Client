@@ -26,7 +26,7 @@ def clean_data(file_Name):
     data = pd.read_csv(file_Name)
     data = data.drop(columns=["customerID", "gender", "Partner"])
     data["TotalCharges"] = pd.to_numeric(data["TotalCharges"], errors="coerce")
-    data = data.fillna(data["TotalCharges"].mean())
+    data = data.fillna(data["MonthlyCharges"].mean())
     return data
 
 
@@ -59,10 +59,10 @@ def train_test_data(data):
 
 def scale_data(data):
     X_train, X_test, y_train, y_test = train_test_data(data)
-    scaler = MinMaxScaler()
+    scaler = StandardScaler()
     X_train_copy = X_train.copy()
     X_test_copy = X_test.copy()
-    cols = ['tenure','MonthlyCharges', 'TotalCharges']
+    cols = ["tenure", "MonthlyCharges", "TotalCharges"]
     X_train_copy[cols] = scaler.fit_transform(X_train_copy[cols])
     X_test_copy[cols] = scaler.transform(X_test_copy[cols])
     return X_train_copy, X_test_copy, y_train, y_test
