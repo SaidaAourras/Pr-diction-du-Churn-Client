@@ -6,9 +6,6 @@
 
 **Description :**  
 Ce projet vise à **prédire le churn client (désabonnement)** au sein d’une **entreprise de télécommunications**.  
-L’objectif est d’utiliser les **données historiques clients** (informations contractuelles, services souscrits, données démographiques, historique de facturation, etc.) pour **identifier les clients à risque de départ**.  
-
-Une telle prédiction permettra à l’entreprise de **mettre en place des actions de fidélisation ciblées**, **réduire le taux de résiliation** et **améliorer la satisfaction client**.  
 
 ---
 
@@ -37,7 +34,7 @@ Une telle prédiction permettra à l’entreprise de **mettre en place des actio
 ### 📦 Installation
 ```bash
 # Cloner le projet
-git clone https://github.com/tonrepo/telecom-churn-prediction.git
+git clone https://github.com/SaidaAourras/Pr-diction-du-Churn-Client.git
 cd telecom-churn-prediction
 
 # Créer un environnement virtuel
@@ -126,4 +123,6 @@ Le modèle **Logistic Regression** a été retenu pour la mise en production, ca
 5. Les **coefficients du modèle** permettent de comprendre l’impact de chaque variable sur le churn.  
 
 ---
+
+
 
